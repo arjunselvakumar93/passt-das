@@ -8,7 +8,7 @@ async function screenshot(page: Page, name: string) {
     await page.screenshot({ path: `../docs/${name}.png`, fullPage: true });
   }
 }
-test("complete workflow and mobile layout", async ({ page }) => {
+test("complete workflow and mobile layout", async ({ page, baseURL }) => {
   const unexpectedRequests: string[] = [];
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
@@ -20,7 +20,7 @@ test("complete workflow and mobile layout", async ({ page }) => {
     const url = new URL(request.url());
     if (
       request.method() !== "GET" ||
-      url.hostname !== "127.0.0.1" ||
+      url.origin !== new URL(baseURL!).origin ||
       !url.pathname.startsWith("/passt-das/")
     ) {
       unexpectedRequests.push(request.method() + " " + url.pathname);
@@ -125,7 +125,7 @@ test("validation, replacement and malformed document", async ({ page }) => {
   });
   await page.getByRole("button", { name: "Check compatibility" }).click();
   await expect(page.getByRole("alert")).toHaveText(
-    "Upload a valid PDF or DOCX file.",
+    "This file is not a valid PDF. Check its extension or export a new PDF.",
   );
   await expect(
     page.getByRole("button", { name: "Check compatibility" }),
