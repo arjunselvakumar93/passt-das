@@ -1,0 +1,697 @@
+[
+  {
+    "name": "Data Scientist",
+    "resume": "Python, SQL and sklearn for predictive modeling and experiments.",
+    "job": "Required: Python, SQL, machine learning and scikit-learn for predictive modeling.",
+    "expected": {
+      "score": 61,
+      "category": "Partial Match",
+      "coverage": 75,
+      "similarity": 29,
+      "matched": [
+        "Python",
+        "SQL",
+        "Scikit-learn"
+      ],
+      "missing": [
+        "Machine learning"
+      ],
+      "preferred_matched": [],
+      "preferred_missing": [],
+      "matched_keywords": [
+        "modeling",
+        "predictive",
+        "python",
+        "sql"
+      ],
+      "missing_keywords": [
+        "learning",
+        "machine",
+        "required",
+        "scikit-learn"
+      ],
+      "evidence": [
+        {
+          "text": "Python, SQL and sklearn for predictive modeling and experiments.",
+          "skills": [
+            "Python",
+            "SQL",
+            "Scikit-learn"
+          ]
+        }
+      ],
+      "suggestions": [
+        "If you have experience with Machine learning, add a specific example showing how you used it.",
+        "Use accurate job-relevant terminology and quantify outcomes where you can substantiate them."
+      ],
+      "weights": {
+        "required": 0.7,
+        "similarity": 0.3
+      }
+    }
+  },
+  {
+    "name": "AI Engineer",
+    "resume": "Built NLP models with PyTorch and Python. No experience with TensorFlow.",
+    "job": "Required: Python, PyTorch, TensorFlow and natural language processing for production models.",
+    "expected": {
+      "score": 57,
+      "category": "Partial Match",
+      "coverage": 75,
+      "similarity": 14,
+      "matched": [
+        "Natural language processing",
+        "PyTorch",
+        "Python"
+      ],
+      "missing": [
+        "TensorFlow"
+      ],
+      "preferred_matched": [],
+      "preferred_missing": [],
+      "matched_keywords": [
+        "models",
+        "python",
+        "pytorch"
+      ],
+      "missing_keywords": [
+        "language",
+        "natural",
+        "processing",
+        "production",
+        "required",
+        "tensorflow"
+      ],
+      "evidence": [
+        {
+          "text": "Built NLP models with PyTorch and Python.",
+          "skills": [
+            "Natural language processing",
+            "PyTorch",
+            "Python"
+          ]
+        }
+      ],
+      "suggestions": [
+        "If you have experience with TensorFlow, add a specific example showing how you used it.",
+        "Use accurate job-relevant terminology and quantify outcomes where you can substantiate them."
+      ],
+      "weights": {
+        "required": 0.7,
+        "similarity": 0.3
+      }
+    }
+  },
+  {
+    "name": "Data Engineer",
+    "resume": "Delivered Python and SQL pipelines using Apache Spark and Docker.",
+    "job": "Required: Python, SQL, Apache Spark and Docker for reliable data pipelines.",
+    "expected": {
+      "score": 82,
+      "category": "Good Match",
+      "coverage": 100,
+      "similarity": 40,
+      "matched": [
+        "Docker",
+        "Python",
+        "SQL",
+        "Spark"
+      ],
+      "missing": [],
+      "preferred_matched": [],
+      "preferred_missing": [],
+      "matched_keywords": [
+        "apache",
+        "docker",
+        "pipelines",
+        "python",
+        "spark",
+        "sql"
+      ],
+      "missing_keywords": [
+        "data",
+        "reliable",
+        "required"
+      ],
+      "evidence": [
+        {
+          "text": "Delivered Python and SQL pipelines using Apache Spark and Docker.",
+          "skills": [
+            "Docker",
+            "Python",
+            "SQL",
+            "Spark"
+          ]
+        }
+      ],
+      "suggestions": [
+        "Use accurate job-relevant terminology and quantify outcomes where you can substantiate them."
+      ],
+      "weights": {
+        "required": 0.7,
+        "similarity": 0.3
+      }
+    }
+  },
+  {
+    "name": "Software Engineer",
+    "resume": "Built JavaScript interfaces with React, Git and CSS.",
+    "job": "Required: Java, React, Git and CSS for building and maintaining applications.",
+    "expected": {
+      "score": 60,
+      "category": "Partial Match",
+      "coverage": 75,
+      "similarity": 24,
+      "matched": [
+        "CSS",
+        "Git",
+        "React"
+      ],
+      "missing": [
+        "Java"
+      ],
+      "preferred_matched": [],
+      "preferred_missing": [],
+      "matched_keywords": [
+        "css",
+        "git",
+        "react"
+      ],
+      "missing_keywords": [
+        "applications",
+        "building",
+        "java",
+        "maintaining",
+        "required"
+      ],
+      "evidence": [
+        {
+          "text": "Built JavaScript interfaces with React, Git and CSS.",
+          "skills": [
+            "CSS",
+            "Git",
+            "React"
+          ]
+        }
+      ],
+      "suggestions": [
+        "If you have experience with Java, add a specific example showing how you used it.",
+        "Use accurate job-relevant terminology and quantify outcomes where you can substantiate them."
+      ],
+      "weights": {
+        "required": 0.7,
+        "similarity": 0.3
+      }
+    }
+  },
+  {
+    "name": "Data Analyst",
+    "resume": "Prepared Excel reports, SQL queries and Tableau dashboards for stakeholders.",
+    "job": "Required: Excel, SQL and Tableau to deliver reports and stakeholder dashboards.",
+    "expected": {
+      "score": 76,
+      "category": "Good Match",
+      "coverage": 100,
+      "similarity": 20,
+      "matched": [
+        "Excel",
+        "SQL",
+        "Tableau"
+      ],
+      "missing": [],
+      "preferred_matched": [],
+      "preferred_missing": [],
+      "matched_keywords": [
+        "dashboards",
+        "excel",
+        "reports",
+        "sql",
+        "tableau"
+      ],
+      "missing_keywords": [
+        "deliver",
+        "required",
+        "stakeholder"
+      ],
+      "evidence": [
+        {
+          "text": "Prepared Excel reports, SQL queries and Tableau dashboards for stakeholders.",
+          "skills": [
+            "Excel",
+            "SQL",
+            "Tableau"
+          ]
+        }
+      ],
+      "suggestions": [
+        "Use accurate job-relevant terminology and quantify outcomes where you can substantiate them."
+      ],
+      "weights": {
+        "required": 0.7,
+        "similarity": 0.3
+      }
+    }
+  },
+  {
+    "name": "Business Intelligence Analyst",
+    "resume": "Created Power BI reports and Excel dashboards. No experience with SQL.",
+    "job": "Required: Power BI, Excel and SQL for business reporting and dashboards.",
+    "expected": {
+      "score": 54,
+      "category": "Partial Match",
+      "coverage": 67,
+      "similarity": 24,
+      "matched": [
+        "Excel",
+        "Power BI"
+      ],
+      "missing": [
+        "SQL"
+      ],
+      "preferred_matched": [],
+      "preferred_missing": [],
+      "matched_keywords": [
+        "dashboards",
+        "excel",
+        "power"
+      ],
+      "missing_keywords": [
+        "business",
+        "reporting",
+        "required",
+        "sql"
+      ],
+      "evidence": [
+        {
+          "text": "Created Power BI reports and Excel dashboards.",
+          "skills": [
+            "Excel",
+            "Power BI"
+          ]
+        }
+      ],
+      "suggestions": [
+        "If you have experience with SQL, add a specific example showing how you used it.",
+        "Use accurate job-relevant terminology and quantify outcomes where you can substantiate them."
+      ],
+      "weights": {
+        "required": 0.7,
+        "similarity": 0.3
+      }
+    }
+  },
+  {
+    "name": "Exact match",
+    "resume": "Required: Python and SQL to build reliable data pipelines and reports.",
+    "job": "Required: Python and SQL to build reliable data pipelines and reports.",
+    "expected": {
+      "score": 100,
+      "category": "Strong Match",
+      "coverage": 100,
+      "similarity": 100,
+      "matched": [
+        "Python",
+        "SQL"
+      ],
+      "missing": [],
+      "preferred_matched": [],
+      "preferred_missing": [],
+      "matched_keywords": [
+        "build",
+        "data",
+        "pipelines",
+        "python",
+        "reliable",
+        "reports",
+        "required",
+        "sql"
+      ],
+      "missing_keywords": [],
+      "evidence": [
+        {
+          "text": "Required: Python and SQL to build reliable data pipelines and reports.",
+          "skills": [
+            "Python",
+            "SQL"
+          ]
+        }
+      ],
+      "suggestions": [
+        "Use accurate job-relevant terminology and quantify outcomes where you can substantiate them."
+      ],
+      "weights": {
+        "required": 0.7,
+        "similarity": 0.3
+      }
+    }
+  },
+  {
+    "name": "Unrelated",
+    "resume": "Gardener planting flowers and pruning fruit trees.",
+    "job": "Required: Python and SQL to build reliable data pipelines and reports.",
+    "expected": {
+      "score": 0,
+      "category": "Low Match",
+      "coverage": 0,
+      "similarity": 0,
+      "matched": [],
+      "missing": [
+        "Python",
+        "SQL"
+      ],
+      "preferred_matched": [],
+      "preferred_missing": [],
+      "matched_keywords": [],
+      "missing_keywords": [
+        "build",
+        "data",
+        "pipelines",
+        "python",
+        "reliable",
+        "reports",
+        "required",
+        "sql"
+      ],
+      "evidence": [],
+      "suggestions": [
+        "If you have experience with Python, add a specific example showing how you used it.",
+        "If you have experience with SQL, add a specific example showing how you used it.",
+        "Use accurate job-relevant terminology and quantify outcomes where you can substantiate them."
+      ],
+      "weights": {
+        "required": 0.7,
+        "similarity": 0.3
+      }
+    }
+  },
+  {
+    "name": "Partial",
+    "resume": "Python developer building reliable data pipelines.",
+    "job": "Required: Python and SQL to build reliable data pipelines and reports.",
+    "expected": {
+      "score": 44,
+      "category": "Low Match",
+      "coverage": 50,
+      "similarity": 31,
+      "matched": [
+        "Python"
+      ],
+      "missing": [
+        "SQL"
+      ],
+      "preferred_matched": [],
+      "preferred_missing": [],
+      "matched_keywords": [
+        "data",
+        "pipelines",
+        "python",
+        "reliable"
+      ],
+      "missing_keywords": [
+        "build",
+        "reports",
+        "required",
+        "sql"
+      ],
+      "evidence": [
+        {
+          "text": "Python developer building reliable data pipelines.",
+          "skills": [
+            "Python"
+          ]
+        }
+      ],
+      "suggestions": [
+        "If you have experience with SQL, add a specific example showing how you used it.",
+        "Use accurate job-relevant terminology and quantify outcomes where you can substantiate them."
+      ],
+      "weights": {
+        "required": 0.7,
+        "similarity": 0.3
+      }
+    }
+  },
+  {
+    "name": "Repeated and case-insensitive",
+    "resume": "PYTHON python Python SQL",
+    "job": "Required: Python and SQL to build reliable data pipelines and reports.",
+    "expected": {
+      "score": 78,
+      "category": "Good Match",
+      "coverage": 100,
+      "similarity": 26,
+      "matched": [
+        "Python",
+        "SQL"
+      ],
+      "missing": [],
+      "preferred_matched": [],
+      "preferred_missing": [],
+      "matched_keywords": [
+        "python",
+        "sql"
+      ],
+      "missing_keywords": [
+        "build",
+        "data",
+        "pipelines",
+        "reliable",
+        "reports",
+        "required"
+      ],
+      "evidence": [
+        {
+          "text": "PYTHON python Python SQL",
+          "skills": [
+            "Python",
+            "SQL"
+          ]
+        }
+      ],
+      "suggestions": [
+        "Use accurate job-relevant terminology and quantify outcomes where you can substantiate them."
+      ],
+      "weights": {
+        "required": 0.7,
+        "similarity": 0.3
+      }
+    }
+  },
+  {
+    "name": "Negation",
+    "resume": "Python developer. No experience with SQL.",
+    "job": "Required: Python and SQL to build reliable data pipelines and reports.",
+    "expected": {
+      "score": 38,
+      "category": "Low Match",
+      "coverage": 50,
+      "similarity": 8,
+      "matched": [
+        "Python"
+      ],
+      "missing": [
+        "SQL"
+      ],
+      "preferred_matched": [],
+      "preferred_missing": [],
+      "matched_keywords": [
+        "python"
+      ],
+      "missing_keywords": [
+        "build",
+        "data",
+        "pipelines",
+        "reliable",
+        "reports",
+        "required",
+        "sql"
+      ],
+      "evidence": [
+        {
+          "text": "Python developer.",
+          "skills": [
+            "Python"
+          ]
+        }
+      ],
+      "suggestions": [
+        "If you have experience with SQL, add a specific example showing how you used it.",
+        "Use accurate job-relevant terminology and quantify outcomes where you can substantiate them."
+      ],
+      "weights": {
+        "required": 0.7,
+        "similarity": 0.3
+      }
+    }
+  },
+  {
+    "name": "Preferred skills",
+    "resume": "Python developer creating data reports",
+    "job": "Required: Python and SQL to build reliable data pipelines and reports.\nPreferred: Docker",
+    "expected": {
+      "score": 39,
+      "category": "Low Match",
+      "coverage": 50,
+      "similarity": 13,
+      "matched": [
+        "Python"
+      ],
+      "missing": [
+        "SQL"
+      ],
+      "preferred_matched": [],
+      "preferred_missing": [
+        "Docker"
+      ],
+      "matched_keywords": [
+        "data",
+        "python",
+        "reports"
+      ],
+      "missing_keywords": [
+        "build",
+        "docker",
+        "pipelines",
+        "preferred",
+        "reliable",
+        "required",
+        "sql"
+      ],
+      "evidence": [
+        {
+          "text": "Python developer creating data reports",
+          "skills": [
+            "Python"
+          ]
+        }
+      ],
+      "suggestions": [
+        "If you have experience with Docker, add a specific example showing how you used it.",
+        "If you have experience with SQL, add a specific example showing how you used it.",
+        "Use accurate job-relevant terminology and quantify outcomes where you can substantiate them."
+      ],
+      "weights": {
+        "required": 0.7,
+        "similarity": 0.3
+      }
+    }
+  },
+  {
+    "name": "No recognized skills",
+    "resume": "Gardener planting flowers",
+    "job": "Gardener needed planting flowers in parks and maintaining public gardens.",
+    "expected": {
+      "score": 32,
+      "category": "Low Match",
+      "coverage": null,
+      "similarity": 32,
+      "matched": [],
+      "missing": [],
+      "preferred_matched": [],
+      "preferred_missing": [],
+      "matched_keywords": [
+        "flowers",
+        "gardener",
+        "planting"
+      ],
+      "missing_keywords": [
+        "gardens",
+        "maintaining",
+        "needed",
+        "parks",
+        "public"
+      ],
+      "evidence": [],
+      "suggestions": [
+        "Review the job requirements manually. No required skills were recognized by the skill dictionary.",
+        "Use accurate job-relevant terminology and quantify outcomes where you can substantiate them."
+      ],
+      "weights": {
+        "required": 0.7,
+        "similarity": 0.3
+      }
+    }
+  },
+  {
+    "name": "Boundaries and aliases",
+    "resume": "JS, K8s, Amazon Web Services, C++ and NoSQL",
+    "job": "Required: Java, JavaScript, Kubernetes, AWS, C++, SQL and C programming experience.",
+    "expected": {
+      "score": 40,
+      "category": "Low Match",
+      "coverage": 57,
+      "similarity": 0,
+      "matched": [
+        "AWS",
+        "C++",
+        "JavaScript",
+        "Kubernetes"
+      ],
+      "missing": [
+        "C",
+        "Java",
+        "SQL"
+      ],
+      "preferred_matched": [],
+      "preferred_missing": [],
+      "matched_keywords": [],
+      "missing_keywords": [
+        "aws",
+        "experience",
+        "java",
+        "javascript",
+        "kubernetes",
+        "programming",
+        "required",
+        "sql"
+      ],
+      "evidence": [
+        {
+          "text": "JS, K8s, Amazon Web Services, C++ and NoSQL",
+          "skills": [
+            "AWS",
+            "C++",
+            "JavaScript",
+            "Kubernetes"
+          ]
+        }
+      ],
+      "suggestions": [
+        "If you have experience with C, add a specific example showing how you used it.",
+        "If you have experience with Java, add a specific example showing how you used it.",
+        "If you have experience with SQL, add a specific example showing how you used it.",
+        "Use accurate job-relevant terminology and quantify outcomes where you can substantiate them."
+      ],
+      "weights": {
+        "required": 0.7,
+        "similarity": 0.3
+      }
+    }
+  },
+  {
+    "name": "Empty vocabulary",
+    "resume": "a a a a a",
+    "job": "a a a a a a a a a a",
+    "expected": {
+      "score": 0,
+      "category": "Low Match",
+      "coverage": null,
+      "similarity": 0,
+      "matched": [],
+      "missing": [],
+      "preferred_matched": [],
+      "preferred_missing": [],
+      "matched_keywords": [],
+      "missing_keywords": [],
+      "evidence": [],
+      "suggestions": [
+        "Review the job requirements manually. No required skills were recognized by the skill dictionary.",
+        "Use accurate job-relevant terminology and quantify outcomes where you can substantiate them."
+      ],
+      "weights": {
+        "required": 0.7,
+        "similarity": 0.3
+      }
+    }
+  }
+]
