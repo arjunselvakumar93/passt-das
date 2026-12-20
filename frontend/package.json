@@ -7,7 +7,9 @@
     "node": "22.x || 24.x"
   },
   "scripts": {
+    "predev": "node scripts/prepare-pdfjs.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/prepare-pdfjs.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "lint": "eslint src",
@@ -15,7 +17,10 @@
     "e2e": "playwright test"
   },
   "dependencies": {
+    "fflate": "^0.8.4",
+    "jspdf": "^4.2.1",
     "lucide-react": "^0.468.0",
+    "pdfjs-dist": "^6.5.438",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

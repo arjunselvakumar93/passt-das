@@ -14,3 +14,4 @@ uploads/
 *.pem
 *.key
 .vercel/
+frontend/public/pdfjs/

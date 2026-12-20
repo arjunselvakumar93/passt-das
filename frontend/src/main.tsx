@@ -15,23 +15,10 @@ import {
   X,
 } from "lucide-react";
 import { fileError, words } from "./validation";
+import { extractText } from "./documents";
+import { analyze, type Result } from "./scoring";
+import { generateReport } from "./report";
 import "./style.css";
-
-type Result = {
-  score: number;
-  category: string;
-  coverage: number | null;
-  similarity: number;
-  matched: string[];
-  missing: string[];
-  preferred_matched: string[];
-  preferred_missing: string[];
-  matched_keywords: string[];
-  missing_keywords: string[];
-  evidence: { text: string; skills: string[] }[];
-  suggestions: string[];
-  weights: { required: number; similarity: number };
-};
 function Tags({
   title,
   items,
@@ -59,32 +46,6 @@ function Tags({
       </div>
     </section>
   );
-}
-async function request(path: string, body: BodyInit, headers?: HeadersInit) {
-  const base = (import.meta.env.VITE_API_URL || "/api").replace(/\/$/, "");
-  let response: Response;
-  try {
-    response = await fetch(base + "/" + path, {
-      method: "POST",
-      body,
-      headers,
-      cache: "no-store",
-      signal: AbortSignal.timeout(120_000),
-    });
-  } catch {
-    throw new Error(
-      "The analysis service is unavailable or still starting. Please try again in a minute.",
-    );
-  }
-  if (!response.ok) {
-    const error = await response.json().catch(() => ({}));
-    throw new Error(
-      typeof error.detail === "string"
-        ? error.detail
-        : "Unable to complete the request. Please try again.",
-    );
-  }
-  return response;
 }
 function App() {
   const [file, setFile] = useState<File | null>(null),
@@ -114,12 +75,9 @@ function App() {
     setBusy(true);
     setError("");
     setResult(null);
-    const data = new FormData();
-    data.append("resume", file);
-    data.append("job", job);
     try {
-      const response = await request("analyze", data);
-      setResult(await response.json());
+      const text = await extractText(file);
+      setResult(analyze(text, job));
     } catch (e) {
       setError(e instanceof Error ? e.message : "Analysis failed.");
     } finally {
@@ -131,10 +89,7 @@ function App() {
     setReporting(true);
     setError("");
     try {
-      const response = await request("report", JSON.stringify(result), {
-        "Content-Type": "application/json",
-      });
-      const url = URL.createObjectURL(await response.blob());
+      const url = URL.createObjectURL(await generateReport(result));
       const link = document.createElement("a");
       link.href = url;
       link.download = "passt-das-report.pdf";
@@ -301,7 +256,7 @@ function App() {
           </div>
           <div className="form-bottom">
             <span className="privacy">
-              <LockKeyhole size={15} /> Your files are processed privately.
+              <LockKeyhole size={15} /> Analysis runs locally in your browser.
             </span>
             <button className="primary" disabled={busy} type="submit">
               {busy ? "Analyzing…" : "Analyze match"} <ArrowRight size={18} />
@@ -433,7 +388,7 @@ function App() {
             <LockKeyhole size={21} />
             <span>
               <b>Privacy first</b>
-              <small>No accounts or permanent resume storage.</small>
+              <small>No uploads, accounts or permanent resume storage.</small>
             </span>
           </div>
           <div>
@@ -450,7 +405,7 @@ function App() {
         <a href="https://github.com/arjunselvakumar93/passt-das">
           <Github size={16} /> Open source
         </a>
-        <span>Documents are processed for analysis only.</span>
+        <span>Resume contents stay in your browser.</span>
       </footer>
     </>
   );

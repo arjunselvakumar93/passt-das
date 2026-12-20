@@ -2,7 +2,9 @@
 
 **Does your resume fit the job?**
 
-PasstDas? compares a PDF or DOCX resume with a pasted job description and presents an explainable compatibility estimate, skill evidence, keyword gaps, and improvements. It provides printable PDF reports without paid services.
+PasstDas? compares a PDF or DOCX resume with a job description and gives an explainable compatibility estimate, matching skills, keyword gaps, evidence and improvement suggestions. The GitHub Pages version runs entirely in the browser, including PDF report generation.
+
+**Target production URL:** [arjunselvakumar93.github.io/passt-das](https://arjunselvakumar93.github.io/passt-das/)
 
 ![Desktop homepage](docs/landing.png)
 
@@ -12,37 +14,31 @@ PasstDas? compares a PDF or DOCX resume with a pasted job description and presen
 
 ## Features
 
-- Drag-and-drop PDF/DOCX upload, removal and replacement
-- Explainable technical skill coverage, text similarity, keywords and evidence
-- Required and preferred skill comparison, conditional improvement suggestions and PDF export
-- Responsive interface, private processing and no account required
-
-The frontend uses React, TypeScript, Vite and Tailwind CSS. The backend uses Python, FastAPI, Pydantic, PyMuPDF, python-docx and scikit-learn.
+- Drag-and-drop PDF/DOCX selection, removal and replacement (maximum 5 MB).
+- Required and preferred technical skills, aliases, keyword comparison and resume evidence.
+- Explainable weighted compatibility score and conditional improvement suggestions.
+- Downloadable PDF analysis and copyable suggestions.
+- Responsive interface with private, local processing and no account required.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  Browser["React / TypeScript / Vite / Tailwind"] -->|multipart resume + job| API["FastAPI / Pydantic"]
-  API --> Parser["PyMuPDF / python-docx"]
-  Parser --> Skills["Skill dictionary and aliases"]
-  Skills --> Score["Scikit-learn TF-IDF and cosine similarity"]
-  Score --> API
-  API -->|JSON analysis / PDF report| Browser
+  Actions[GitHub Actions] -->|Static assets| Pages[GitHub Pages]
+  Pages -->|HTML, JS, CSS, local parser assets| Browser[Browser]
+  Browser --> Parser[PDF.js / fflate + DOCX XML]
+  Parser --> Matcher[TypeScript skills and TF-IDF]
+  Matcher --> View[React results]
+  View --> Export[jsPDF report]
 ```
 
-## Windows installation
+React, TypeScript, Vite and Tailwind CSS power the interface. PDF.js parses PDF files in a browser worker. DOCX archives are opened with fflate and their Word document XML is parsed locally. jsPDF generates downloadable reports. Parser assets are bundled with the site and loaded on demand.
 
-Install Python 3.12 and Node.js 22 or newer.
+The original Python FastAPI, PyMuPDF, python-docx and scikit-learn implementation remains under `backend/` as a reference. The static production application requires no Python runtime, API URL, or external hosting service.
 
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r backend/requirements.txt
-python -m uvicorn backend.main:app --reload
-```
+## Local development (Windows)
 
-Open another terminal.
+Install Node.js 22.13 or newer (22.x or 24.x supported).
 
 ```powershell
 cd frontend
@@ -50,11 +46,20 @@ npm ci
 npm run dev
 ```
 
-Visit http://localhost:5173. The API is at http://127.0.0.1:8000, with interactive documentation at /docs. The Vite development proxy forwards /api calls to the backend. Hosted builds use the backend URL configured below.
+Open http://localhost:5173/passt-das/. To build and serve the production version locally:
+
+```powershell
+npm run build
+npm run preview
+```
+
+Open http://localhost:4173/passt-das/. The build copies the required PDF.js worker resources and generates the `frontend/dist` static site.
 
 ## Matching methodology
 
-Required skill coverage accounts for 70% of the score and cosine similarity between binary TF-IDF vectors (unigrams and bigrams) accounts for 30%. Binary term counts reduce the influence of repeated keywords. We normalize case and Unicode, identify common skill aliases using boundary-aware matching, and exclude common explicit negative or aspirational statements from resume matching. Preferred skills are reported separately. If no required skills are recognized, the score uses text similarity alone and the UI explains the fallback. The weights are configurable in the scoring module.
+Required skill coverage accounts for 70% of the score and cosine similarity between binary TF-IDF vectors (unigrams and bigrams) accounts for 30%. Binary term counts reduce the influence of repeated keywords. The browser uses the reference skill dictionary, English stop words, Unicode normalization, boundary-aware aliases and common negation rules. Preferred skills are reported separately. If no required skills are recognized, the score uses text similarity alone and the UI explains the fallback.
+
+For two documents, the smoothed inverse document frequency is 1 for shared terms and `log(3/2) + 1` for terms unique to either document. The TypeScript engine computes the same cosine similarity from the shared and unique binary term weights.
 
 | Score | Category |
 |---|---|
@@ -63,116 +68,64 @@ Required skill coverage accounts for 70% of the score and cosine similarity betw
 | 50–69 | Partial Match |
 | 0–49 | Low Match |
 
-This is an estimated compatibility score, with no relationship to any particular employer ATS score or hiring probability.
+The score estimates resume-to-job compatibility. It does not represent an employer ATS score or hiring probability.
 
-## API
+## Synthetic scoring parity
 
-| Method | Path | Input | Output |
-|---|---|---|---|
-| GET | /health | — | Health status |
-| POST | /analyze | Multipart resume (PDF/DOCX, max 5 MB), job (at least 10 words and at most 50,000 characters) | JSON score, skills, evidence and suggestions |
-| POST | /report | Analysis JSON | PDF report |
+The original six job-family cases and nine additional edge cases are exported from the Python implementation and compared with complete TypeScript analysis results. The six cases have identical browser and Python coverage and scores:
 
-## Tests
+| Job family | Coverage | Python score | Browser score | Missing |
+|---|---:|---:|---:|---|
+| Data Scientist | 75% | 61 | 61 | Machine learning |
+| AI Engineer | 75% | 57 | 57 | TensorFlow |
+| Data Engineer | 100% | 82 | 82 | None |
+| Software Engineer | 75% | 60 | 60 | Java |
+| Data Analyst | 100% | 76 | 76 | None |
+| Business Intelligence Analyst | 67% | 54 | 54 | SQL |
+
+These synthetic tests check implementation consistency and do not establish real-world hiring accuracy. JavaScript and Python differ in some Unicode case folding and document extraction order, which can change scores for unusual multilingual or complex-layout documents.
+
+## Testing
 
 ```powershell
-python -m pytest -q
 cd frontend
 npm run lint
 npm test
 npm run build
 npx playwright install chromium
-npm run e2e
-```
-
-Browser tests start both services. Activate the Python virtual environment first.
-
-## Synthetic evaluation
-
-Run `python -m backend.tests.evaluation` to reproduce the following six manually specified cases.
-
-| Job family | Expected coverage | Actual coverage | Overall score | Missing |
-|---|---:|---:|---:|---|
-| Data Scientist | 75% | 75% | 61 | Machine learning |
-| AI Engineer | 75% | 75% | 57 | TensorFlow |
-| Data Engineer | 100% | 100% | 82 | None |
-| Software Engineer | 75% | 75% | 60 | Java |
-| Data Analyst | 100% | 100% | 76 | None |
-| Business Intelligence Analyst | 67% | 67% | 54 | SQL |
-
-These are synthetic checks of known skill expectations, not an accuracy benchmark. The screenshots use synthetic resumes. The exact-match example scored 100; the partial-match example shows the missing Docker skill.
-
-## Deployment
-
-The deployment uses a static Vercel frontend and a Python web service on Render. The browser sends uploads directly to the API over HTTPS, avoiding an extra upload proxy. Both providers require account authorization. Use the existing `feature/v1-ats-matcher` branch until the pull request is approved and merged.
-
-### 1. Backend on Render
-
-1. Sign in at [Render](https://dashboard.render.com/) and authorize access to the PasstDas GitHub repository.
-2. Select **New → Blueprint**, select the repository, and set the branch to `feature/v1-ats-matcher` with Blueprint path `render.yaml`. Alternatively, create a Python web service manually using the settings below.
-3. Confirm the **Free** instance and supply `CORS_ORIGINS=https://placeholder.invalid` temporarily. This keeps cross-origin access restricted while the frontend is being set up.
-4. Deploy and copy the HTTPS service URL from Render. Open its `/health` endpoint and verify it returns `{"status":"ok"}`.
-
-| Render setting | Value |
-|---|---|
-| Root directory | Repository root |
-| Branch | `feature/v1-ats-matcher` |
-| Runtime | Python |
-| Build | `pip install -r backend/requirements.txt` |
-| Start | `uvicorn backend.main:app --host 0.0.0.0 --port $PORT --workers 1 --no-access-log` |
-| Health check | `/health` |
-| Python version | `3.12.15` |
-| `OPENBLAS_NUM_THREADS`, `OMP_NUM_THREADS` | `1` |
-
-Render's free service is intended for hobby/preview use, has limited CPU and memory, and can sleep after inactivity. First requests may take approximately one minute to wake it. Review its [free service limits](https://render.com/docs/free) before launch. Paid always-on hosting requires separate approval.
-
-### 2. Frontend on Vercel
-
-Use the personal Hobby plan if eligible. The included `frontend/vercel.json` specifies the build and static output. From an authenticated Vercel CLI, run the following in `frontend/`, replacing the placeholder with your actual Render origin:
-
-```powershell
-vercel --prod --build-env VITE_API_URL=https://YOUR-SERVICE.onrender.com
-```
-
-In the setup prompts choose your personal Hobby scope, a new PasstDas project, and the current directory. Alternatively, import the repository in [Vercel](https://vercel.com/new), select the existing feature branch as the production branch, and set these project settings:
-
-| Vercel setting | Value |
-|---|---|
-| Framework | Vite |
-| Root directory | `frontend` |
-| Node.js | 22.x or 24.x |
-| Install | `npm ci` |
-| Build | `npm run build` |
-| Output | `dist` |
-| Environment variable | `VITE_API_URL=https://YOUR-SERVICE.onrender.com` |
-
-Add `VITE_API_URL` to Production project environment variables for future builds. It is a public build-time URL, so changing it requires a redeploy. Vercel builds fail early if this URL is missing or is not HTTPS.
-
-### 3. Connect and verify
-
-1. Copy the actual stable Vercel HTTPS origin. In Render's Environment settings, replace the temporary `CORS_ORIGINS` value with this exact origin. Use comma-separated origins for any explicitly authorized preview or custom domains.
-2. Wait for Render to redeploy. Check `/health` again, then visit the Vercel site.
-3. Upload the repository's `frontend/tests/synthetic.pdf` and paste "Required: Python and SQL to build reliable data pipelines and reports." Verify the score is 100 and download the PDF report. Repeat with the synthetic DOCX and a different job description.
-4. Open the site on a mobile viewport and confirm the upload and results are usable. Verify the browser Network panel shows successful requests directly to the HTTPS API origin, and that analysis responses include `Cache-Control: no-store`.
-5. After pull request approval, change both hosting services to the default branch and confirm the subsequent deployment. Keep any hosting usage limits in place.
-
-### Local production integration test
-
-Activate the Python virtual environment, then run in `frontend/`:
-
-```powershell
 $env:PASSTDAS_PRODUCTION_TEST = "1"
 npm run e2e
 Remove-Item Env:PASSTDAS_PRODUCTION_TEST
 ```
 
-This builds the static frontend, serves it on port 4173, starts Uvicorn on port 8000, and tests cross-origin health, analysis, report download, input validation, and error handling. CI also runs this check.
+The production browser tests serve `/passt-das/`, use synthetic PDF and DOCX resumes, check scores, suggestions and report downloads, and reject unexpected network requests. They also check mobile layout, malformed and scanned PDFs, and browser console errors. Set `PASSTDAS_CAPTURE_SCREENSHOTS=1` to refresh the documentation screenshots.
+
+For reference-backend tests and updating the parity data, run from the repository root with Python 3.12:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r backend/requirements.txt
+python -m pytest -q
+python -m backend.tests.export_browser_reference
+```
+
+Rerun the frontend tests after regenerating the reference data.
+
+## GitHub Pages deployment
+
+1. In the [repository Pages settings](https://github.com/arjunselvakumar93/passt-das/settings/pages), select **GitHub Actions** as the publishing source. The repository must be eligible for Pages (public repositories support the free plan).
+2. Review and approve pull request #1, then merge into `main`.
+3. The [deployment workflow](.github/workflows/deploy-pages.yml) runs on pushes to `main`. It installs dependencies, checks lint and unit tests, type-checks and builds, uploads `frontend/dist`, and deploys through the official GitHub Pages actions. A manual run on `main` is also available.
+4. Open the production URL after deployment succeeds. Test the synthetic PDF and DOCX, check the matched skills, download the PDF report, and verify mobile layout and network requests.
 
 Repository: [arjunselvakumar93/passt-das](https://github.com/arjunselvakumar93/passt-das).
 
 ## Privacy and limitations
 
-Resume documents are processed by the server and released after the request. Request bodies are bounded before multipart parsing, and temporary multipart files are closed after processing. Analysis and report responses instruct browsers and intermediaries not to cache them. The production server disables access logs, and invalid form responses do not echo submitted text. Hosting providers may retain infrastructure metadata according to their own policies. There is no account, database or external AI service. Scanned PDFs require a text-selectable version. File content and size are validated. The skill dictionary is intentionally limited, especially for nontechnical and non-English roles. Required/preferred headings and negation handling are heuristic and can misclassify mixed clauses. Word overlap can miss equivalent meanings or overvalue terminology. Skill mentions are unverified and do not establish competence, seniority, or experience. Review every suggestion and add only genuine qualifications.
+Resume files and job descriptions remain in browser memory during analysis. They are never uploaded, saved in browser storage, or sent to external APIs. Downloaded reports are saved only when requested. The website host receives ordinary static asset requests. There is no analytics integration, account, database or external AI service.
+
+Files must be PDF or DOCX and at most 5 MB. Password-protected and scanned PDFs require an unlocked, text-selectable version. PDF parsing accepts up to 100 pages and DOCX expansion is capped at 30 MB. Resume text is limited to 200,000 characters and job descriptions to 50,000. Complex PDF reading order, DOCX layouts, unusual encodings and PDF standard fonts can affect extraction or report rendering. The skill dictionary has limited nontechnical and multilingual coverage. Required/preferred headings and negation handling are heuristic. Review every suggestion and add only genuine qualifications.
 
 ## Roadmap
 
