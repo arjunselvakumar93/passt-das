@@ -4,4 +4,5 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   base: "/passt-das/",
   plugins: [react(), tailwindcss()],
+  worker: { format: "es" },
 });

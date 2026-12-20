@@ -449,7 +449,7 @@ function App() {
             <Github size={15} aria-hidden="true" /> GitHub
           </a>
           <a href="#privacy">Privacy</a>
-          <span className="version">v1.1</span>
+          <span className="version">v1.1.1</span>
         </div>
       </footer>
     </>

@@ -1,4 +1,4 @@
-# passtdas. — v1.1
+# passtdas. — v1.1.1
 
 **Does your resume fit the job?**
 
@@ -24,6 +24,26 @@ The interface uses a restrained colour system and self-hosted IBM Plex Sans (400
 | 390 × 844 | [Homepage](docs/v1.1/before/mobile-home.png) | [Homepage](docs/v1.1/after/mobile-home.png) | [Before](docs/v1.1/before/mobile-results.png) · [After](docs/v1.1/after/mobile-results.png) |
 
 Screenshots are captured from production builds with synthetic resumes. See also the [upload state](docs/v1.1/after/desktop-upload.png), [validation error](docs/v1.1/after/mobile-error.png), and [PDF report](docs/v1.1/after/report-page-1.png). The matching engine and browser-local processing are preserved.
+
+## v1.1.1 document compatibility
+
+The PDF reader uses matching PDF.js legacy API and worker builds and bundles a local `Promise.withResolvers` compatibility shim in both JavaScript realms. The reported generic error was reproduced on the v1.1 production build and live GitHub Pages when that browser API was unavailable. The original exception was `TypeError: Promise.withResolvers is not a function`. The deployed worker returned HTTP 200 with a JavaScript MIME type.
+
+DOCX extraction accepts both Transitional and Strict WordprocessingML namespaces, preserves text runs, tabs, line breaks and table paragraphs, and validates file contents independent of browser-reported MIME types. The parser reports damaged, locked, scanned, empty and oversized documents separately. Unexpected failures show a diagnostic reference code without exposing document data or the underlying raw exception.
+
+The regression suite covers synthetic Word-style, LaTeX-style, browser-print and Canva-style PDFs, multipage and two-column layouts, German text, DOCX tables and Strict namespace documents. The styled fixtures reproduce document structures locally and are not exports from the commercial authoring services. To regenerate the fixtures, run `python -m backend.tests.create_document_fixtures` from the repository root and `node scripts/create-browser-fixtures.mjs` from `frontend/`.
+
+The production browser suite can be run in Chromium, Firefox and WebKit:
+
+```powershell
+cd frontend
+npx playwright install chromium firefox webkit
+$env:PASSTDAS_PRODUCTION_TEST = "1"
+$env:PASSTDAS_ALL_BROWSERS = "1"
+npm run e2e
+```
+
+Set `PASSTDAS_LIVE_URL=https://arjunselvakumar93.github.io/passt-das/` to run the same browser checks against a deployed release without starting a local server.
 
 ## Features
 

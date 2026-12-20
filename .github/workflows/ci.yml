@@ -25,7 +25,8 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run e2e
         env:
           PASSTDAS_PRODUCTION_TEST: '1'
+          PASSTDAS_ALL_BROWSERS: '1'
