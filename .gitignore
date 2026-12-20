@@ -15,3 +15,4 @@ uploads/
 *.key
 .vercel/
 frontend/public/pdfjs/
+frontend/.visual-reports/

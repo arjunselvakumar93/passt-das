@@ -1,10 +1,9 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowRight,
   ArrowUpRight,
   Check,
-  CheckCircle2,
   Clipboard,
   Download,
   FileText,
@@ -57,6 +56,10 @@ function App() {
     [copied, setCopied] = useState(false),
     [reporting, setReporting] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+  const resultHeading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (result) resultHeading.current?.focus();
+  }, [result]);
   function choose(candidate?: File) {
     if (!candidate) return;
     const issue = fileError(candidate);
@@ -119,52 +122,40 @@ function App() {
     setError("");
     setResult(null);
     if (input.current) input.current.value = "";
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "auto" });
   }
   return (
     <>
       <header>
         <nav>
-          <a className="brand" href="./">
-            <span className="brand-icon">
-              <Check size={23} strokeWidth={3} />
-            </span>
-            PasstDas<span className="brand-question">?</span>
+          <a className="brand" href="./" aria-label="PasstDas home">
+            passtdas<span>.</span>
           </a>
-          <a
-            className="nav-link"
-            href="https://github.com/arjunselvakumar93/passt-das"
-          >
-            GitHub <ArrowUpRight size={15} />
-          </a>
+          <div className="nav-links">
+            <a className="nav-link" href="#how-it-works">
+              How it works
+            </a>
+            <a
+              className="nav-link"
+              href="https://github.com/arjunselvakumar93/passt-das"
+            >
+              GitHub <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          </div>
         </nav>
       </header>
       <main>
         <section className="hero">
-          <span className="eyebrow">
-            <span className="status-dot" /> RESUME COMPATIBILITY
-          </span>
-          <h1>
-            Does your resume
-            <br />
-            fit the <em>job?</em>
-          </h1>
+          <h1>Does your resume fit the job?</h1>
           <p>
-            Understand how your resume aligns with a job description.
-            <br className="desktop" /> Get a transparent match score and
-            practical ways to improve.
+            Compare your resume with a job description. Understand what matches,
+            what's missing and what you can improve.
           </p>
         </section>
         <form onSubmit={submit} className="workspace">
-          <div className="workspace-heading">
-            <h2>Check your match</h2>
-            <span>Two simple steps</span>
-          </div>
           <div className="columns">
             <section className="field">
-              <label htmlFor="resume">
-                <span className="step">01</span> Your resume
-              </label>
+              <label htmlFor="resume">Your resume</label>
               <p>Upload the resume you plan to submit.</p>
               <input
                 ref={input}
@@ -172,6 +163,7 @@ function App() {
                 type="file"
                 accept=".pdf,.docx"
                 className="sr-only"
+                tabIndex={-1}
                 onChange={(e) => {
                   choose(e.target.files?.[0]);
                   e.target.value = "";
@@ -193,9 +185,9 @@ function App() {
               >
                 {file ? (
                   <>
-                    <FileText size={32} />
+                    <FileText size={28} aria-hidden="true" />
                     <strong className="filename">{file.name}</strong>
-                    <small>{(file.size / 1024).toFixed(1)} KB</small>
+                    <small className="file-size">{(file.size / 1024).toFixed(1)} KB</small>
                     <div className="file-actions">
                       <button
                         type="button"
@@ -210,6 +202,7 @@ function App() {
                         onClick={() => {
                           setFile(null);
                           setResult(null);
+                          setError("");
                         }}
                       >
                         <X size={15} /> Remove
@@ -219,13 +212,17 @@ function App() {
                 ) : (
                   <>
                     <span className="upload-icon">
-                      <UploadCloud size={26} />
+                      <UploadCloud
+                        size={29}
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
                     </span>
                     <strong>Drag and drop your resume</strong>
                     <small>PDF or DOCX · Up to 5 MB</small>
                     <button
                       type="button"
-                      className="outline"
+                      className="secondary-button"
                       disabled={busy}
                       onClick={() => input.current?.click()}
                     >
@@ -236,9 +233,7 @@ function App() {
               </div>
             </section>
             <section className="field">
-              <label htmlFor="job">
-                <span className="step">02</span> Job description
-              </label>
+              <label htmlFor="job">Job description</label>
               <p>Paste the full description for the role.</p>
               <textarea
                 id="job"
@@ -248,78 +243,113 @@ function App() {
                 onChange={(e) => {
                   setJob(e.target.value);
                   setResult(null);
+                  setError("");
                 }}
                 placeholder="Paste the responsibilities, requirements and preferred qualifications here…"
               />
               <div className="word-count">{words(job)} words</div>
             </section>
           </div>
+          {error && !result && (
+            <p role="alert" className="error">
+              {error}
+            </p>
+          )}
           <div className="form-bottom">
-            <span className="privacy">
-              <LockKeyhole size={15} /> Analysis runs locally in your browser.
-            </span>
-            <button className="primary" disabled={busy} type="submit">
-              {busy ? "Analyzing…" : "Analyze match"} <ArrowRight size={18} />
+            <button
+              className="primary"
+              disabled={busy}
+              type="submit"
+              aria-busy={busy}
+            >
+              {busy ? "Analyzing…" : "Check compatibility"}{" "}
+              <ArrowRight size={17} aria-hidden="true" />
             </button>
+            <span className="privacy">
+              <LockKeyhole size={13} aria-hidden="true" /> Your resume never
+              leaves your browser.
+            </span>
           </div>
         </form>
-        {error && (
-          <p role="alert" className="error">
-            {error}
-          </p>
-        )}
         {result && (
           <div className="results" aria-live="polite">
             <div className="workspace-heading">
-              <h2>Your match analysis</h2>
+              <h2 ref={resultHeading} tabIndex={-1}>
+                Your match analysis
+              </h2>
               <button className="text-button" onClick={reset}>
-                <RotateCcw size={16} /> Start over
+                <RotateCcw size={15} aria-hidden="true" /> Analyze another
+                resume
               </button>
             </div>
             <div className="summary">
-              <div
-                className="ring"
-                style={{
-                  background:
-                    "conic-gradient(#249779 " + result.score + "%, #e5ebe5 0)",
-                }}
-              >
-                <div>
+              <div className="score-visual">
+                <span className="score-label">Compatibility score</span>
+                <div className="score-number">
                   <strong>{result.score}</strong>
-                  <small>out of 100</small>
+                  <small>/ 100</small>
                 </div>
+                <progress
+                  className={result.score < 50 ? "warning-progress" : undefined}
+                  value={result.score}
+                  max={100}
+                  aria-label="Compatibility score"
+                />
               </div>
               <div className="summary-copy">
-                <span className="eyebrow">
-                  <CheckCircle2 size={16} /> {result.category}
-                </span>
-                <h2>Resume compatibility</h2>
+                <h3
+                  className={
+                    result.score >= 70
+                      ? "positive"
+                      : result.score < 50
+                        ? "warning"
+                        : ""
+                  }
+                >
+                  {result.category}
+                </h3>
+                <p>
+                  {result.score >= 85
+                    ? "Your resume closely aligns with the job description."
+                    : result.score >= 70
+                      ? "Your resume aligns well with much of the job description."
+                      : result.score >= 50
+                        ? "Your resume aligns with some of the role's requirements."
+                        : "Your resume has limited overlap with the job description."}
+                </p>
                 <p>
                   Estimated compatibility, not an official employer ATS score or
                   hiring probability.
                 </p>
-                <div className="breakdown">
-                  <span>
-                    Required skills{" "}
-                    <b>
-                      {result.coverage === null ? "N/A" : result.coverage + "%"}
-                    </b>
-                  </span>
-                  <span>
-                    Text similarity <b>{result.similarity}%</b>
-                  </span>
-                </div>
-                <small>
-                  {result.coverage === null
-                    ? "Score uses text similarity because no required skills were recognized."
-                    : "Weighted score: " +
-                      result.weights.required * 100 +
-                      "% required skills, " +
-                      result.weights.similarity * 100 +
-                      "% text similarity."}
-                </small>
               </div>
             </div>
+            <section className="score-breakdown">
+              <h3>Score breakdown</h3>
+              <dl className="breakdown">
+                <div>
+                  <dt>
+                    Required skills{" "}
+                    <small>{result.weights.required * 100}% weight</small>
+                  </dt>
+                  <dd>
+                    {result.coverage === null ? "N/A" : result.coverage + "%"}
+                  </dd>
+                </div>
+                <div>
+                  <dt>
+                    Text similarity{" "}
+                    <small>{result.weights.similarity * 100}% weight</small>
+                  </dt>
+                  <dd>{result.similarity}%</dd>
+                </div>
+              </dl>
+              {result.coverage === null && (
+                <p className="muted">
+                  Score uses text similarity because no required skills were
+                  recognized.
+                </p>
+              )}
+            </section>
             <div className="results-grid">
               <Tags title="Matched required skills" items={result.matched} />
               <Tags
@@ -370,42 +400,57 @@ function App() {
                 ))}
               </ul>
             </section>
+            {error && (
+              <p role="alert" className="error">
+                {error}
+              </p>
+            )}
             <button className="primary" disabled={reporting} onClick={download}>
               <Download size={18} />
               {reporting ? "Preparing…" : "Download PDF report"}
             </button>
           </div>
         )}
-        <section className="benefits">
-          <div>
-            <CheckCircle2 size={21} />
-            <span>
-              <b>Explainable scoring</b>
-              <small>See exactly what contributes to your match.</small>
-            </span>
+        <section className="how-it-works" id="how-it-works">
+          <h2>How it works</h2>
+          <div className="method">
+            <div>
+              <h3>
+                Required skills <span>70%</span>
+              </h3>
+              <p>
+                We check the skills listed in the job description against your
+                resume, including common aliases.
+              </p>
+            </div>
+            <div>
+              <h3>
+                Text similarity <span>30%</span>
+              </h3>
+              <p>
+                We compare relevant terms in both documents. If no required
+                skills are recognized, text similarity determines the score.
+              </p>
+            </div>
           </div>
-          <div>
-            <LockKeyhole size={21} />
-            <span>
-              <b>Privacy first</b>
-              <small>No uploads, accounts or permanent resume storage.</small>
-            </span>
-          </div>
-          <div>
-            <FileText size={21} />
-            <span>
-              <b>Actionable insights</b>
-              <small>Focus on the skills and evidence that matter.</small>
-            </span>
-          </div>
+          <p className="muted" id="privacy">
+            Analysis takes place on your device. Files and job descriptions are
+            kept in browser memory during analysis.
+          </p>
         </section>
       </main>
       <footer>
-        <span>PasstDas? · Built for job seekers.</span>
-        <a href="https://github.com/arjunselvakumar93/passt-das">
-          <Github size={16} /> Open source
-        </a>
-        <span>Resume contents stay in your browser.</span>
+        <div>
+          <span className="footer-brand">passtdas.</span>
+          <span>Built by Arjun Selvakumar</span>
+        </div>
+        <div>
+          <a href="https://github.com/arjunselvakumar93/passt-das">
+            <Github size={15} aria-hidden="true" /> GitHub
+          </a>
+          <a href="#privacy">Privacy</a>
+          <span className="version">v1.1</span>
+        </div>
       </footer>
     </>
   );

@@ -1,4 +1,4 @@
-# PasstDas?
+# passtdas. — v1.1
 
 **Does your resume fit the job?**
 
@@ -11,6 +11,19 @@ PasstDas? compares a PDF or DOCX resume with a job description and gives an expl
 ![Analysis with a missing skill and suggestions](docs/partial-match.png)
 
 [Upload interface](docs/upload.png) · [Complete match](docs/results.png) · [Mobile layout](docs/mobile.png)
+
+## v1.1 interface refinement
+
+The interface uses a restrained colour system and self-hosted IBM Plex Sans (400, 500, 600) and IBM Plex Mono (400, 500). Both fonts are bundled through Fontsource under the SIL Open Font License 1.1. The license notices are included in [frontend/public/licenses](frontend/public/licenses). The standard PDF fonts Helvetica and Courier provide the report's portable text and numerical hierarchy.
+
+| Viewport | Before | After | Analysis |
+|---|---|---|---|
+| 1440 × 900 | [Homepage](docs/v1.1/before/desktop-home.png) | [Homepage](docs/v1.1/after/desktop-home.png) | [Before](docs/v1.1/before/desktop-results.png) · [After](docs/v1.1/after/desktop-results.png) |
+| 1280 × 800 | [Homepage](docs/v1.1/before/laptop-home.png) | [Homepage](docs/v1.1/after/laptop-home.png) | [Before](docs/v1.1/before/laptop-results.png) · [After](docs/v1.1/after/laptop-results.png) |
+| 768 × 1024 | [Homepage](docs/v1.1/before/tablet-home.png) | [Homepage](docs/v1.1/after/tablet-home.png) | [Before](docs/v1.1/before/tablet-results.png) · [After](docs/v1.1/after/tablet-results.png) |
+| 390 × 844 | [Homepage](docs/v1.1/before/mobile-home.png) | [Homepage](docs/v1.1/after/mobile-home.png) | [Before](docs/v1.1/before/mobile-results.png) · [After](docs/v1.1/after/mobile-results.png) |
+
+Screenshots are captured from production builds with synthetic resumes. See also the [upload state](docs/v1.1/after/desktop-upload.png), [validation error](docs/v1.1/after/mobile-error.png), and [PDF report](docs/v1.1/after/report-page-1.png). The matching engine and browser-local processing are preserved.
 
 ## Features
 

@@ -1,7 +1,7 @@
 {
   "name": "passt-das",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "engines": {
     "node": "22.x || 24.x"
@@ -17,6 +17,8 @@
     "e2e": "playwright test"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
     "fflate": "^0.8.4",
     "jspdf": "^4.2.1",
     "lucide-react": "^0.468.0",
