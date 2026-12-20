@@ -1,17 +1,26 @@
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import Response
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field
 import pymupdf
 import textwrap
 import os
 from .documents import extract_text, MAX_BYTES
 from .scoring import analyze
+from .request_limits import RequestLimits
 
 app = FastAPI(title="PasstDas? API", version="1.0")
 origins = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
-app.add_middleware(CORSMiddleware, allow_origins=[origin.strip() for origin in origins],
+app.add_middleware(RequestLimits, max_body_bytes=MAX_BYTES + 512 * 1024)
+app.add_middleware(CORSMiddleware, allow_origins=[origin.strip().rstrip("/") for origin in origins if origin.strip()],
                    allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid_request(request, exc):
+    # Validation errors can contain submitted resume and job text.
+    return JSONResponse({"detail": "Check the submitted file and form fields."}, status_code=422)
 
 
 @app.get("/health")

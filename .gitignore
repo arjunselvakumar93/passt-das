@@ -13,3 +13,4 @@ private-resumes/
 uploads/
 *.pem
 *.key
+.vercel/

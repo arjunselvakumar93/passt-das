@@ -62,11 +62,20 @@ function Tags({
 }
 async function request(path: string, body: BodyInit, headers?: HeadersInit) {
   const base = (import.meta.env.VITE_API_URL || "/api").replace(/\/$/, "");
-  const response = await fetch(base + "/" + path, {
-    method: "POST",
-    body,
-    headers,
-  });
+  let response: Response;
+  try {
+    response = await fetch(base + "/" + path, {
+      method: "POST",
+      body,
+      headers,
+      cache: "no-store",
+      signal: AbortSignal.timeout(120_000),
+    });
+  } catch {
+    throw new Error(
+      "The analysis service is unavailable or still starting. Please try again in a minute.",
+    );
+  }
   if (!response.ok) {
     const error = await response.json().catch(() => ({}));
     throw new Error(
