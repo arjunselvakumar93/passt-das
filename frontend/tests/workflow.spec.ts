@@ -38,12 +38,12 @@ test("complete workflow and mobile layout", async ({ page }) => {
       "Required: Python and SQL to build reliable data pipelines and reports.",
     );
   await screenshot(page, "upload");
-  await page.getByRole("button", { name: "Analyze match" }).click();
+  await page.getByRole("button", { name: "Check compatibility" }).click();
   await expect(
     page.getByRole("heading", { name: "Your match analysis" }),
   ).toBeVisible();
   await expect(page.getByText("Strong Match")).toBeVisible();
-  await expect(page.locator(".ring strong")).toHaveText("100");
+  await expect(page.locator(".score-visual strong")).toHaveText("100");
   await expect(
     page
       .locator(".tag-section")
@@ -58,9 +58,9 @@ test("complete workflow and mobile layout", async ({ page }) => {
   const contents = await readFile((await report.path())!);
   expect(contents.subarray(0, 5).toString()).toBe("%PDF-");
   expect(contents.toString("latin1")).toContain("100/100 - Strong Match");
-  await page.getByRole("button", { name: "Start over" }).click();
+  await page.getByRole("button", { name: "Analyze another resume" }).click();
   await expect(page.getByLabel("Job description")).toHaveValue("");
-  await page.getByRole("button", { name: "Analyze match" }).click();
+  await page.getByRole("button", { name: "Check compatibility" }).click();
   await expect(page.getByRole("alert")).toBeVisible();
   await page
     .getByLabel("Your resume")
@@ -75,7 +75,7 @@ test("complete workflow and mobile layout", async ({ page }) => {
     .fill(
       "Required: Python and Docker to build reliable data pipelines and reports.",
     );
-  await page.getByRole("button", { name: "Analyze match" }).click();
+  await page.getByRole("button", { name: "Check compatibility" }).click();
   await expect(
     page.getByRole("heading", { name: "Your match analysis" }),
   ).toBeVisible();
@@ -86,10 +86,10 @@ test("complete workflow and mobile layout", async ({ page }) => {
     page.getByText("If you have experience with Docker", { exact: false }),
   ).toBeVisible();
   await screenshot(page, "partial-match");
-  await page.getByRole("button", { name: "Start over" }).click();
+  await page.getByRole("button", { name: "Analyze another resume" }).click();
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(
-    page.getByRole("button", { name: "Analyze match" }),
+    page.getByRole("button", { name: "Check compatibility" }),
   ).toBeVisible();
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
@@ -123,12 +123,12 @@ test("validation, replacement and malformed document", async ({ page }) => {
     mimeType: "application/pdf",
     buffer: Buffer.from("invalid"),
   });
-  await page.getByRole("button", { name: "Analyze match" }).click();
+  await page.getByRole("button", { name: "Check compatibility" }).click();
   await expect(page.getByRole("alert")).toHaveText(
     "Upload a valid PDF or DOCX file.",
   );
   await expect(
-    page.getByRole("button", { name: "Analyze match" }),
+    page.getByRole("button", { name: "Check compatibility" }),
   ).toBeEnabled();
 });
 
@@ -142,8 +142,33 @@ test("scanned PDF produces a helpful error", async ({ page }) => {
     .fill(
       "Required: Python and SQL to build reliable data pipelines and reports.",
     );
-  await page.getByRole("button", { name: "Analyze match" }).click();
+  await page.getByRole("button", { name: "Check compatibility" }).click();
   await expect(page.getByRole("alert")).toContainText(
     "No readable resume text found",
   );
+});
+
+test("keyboard navigation and self-hosted fonts", async ({ page }) => {
+  await page.goto("./");
+  await page.evaluate(() => document.fonts.ready);
+  const fonts = await page.evaluate(() => ({
+    sans: document.fonts.check('500 16px "IBM Plex Sans"'),
+    mono: document.fonts.check('400 12px "IBM Plex Mono"'),
+    body: getComputedStyle(document.body).fontFamily,
+    count: getComputedStyle(document.querySelector(".word-count")!).fontFamily,
+  }));
+  expect(fonts.sans && fonts.mono).toBe(true);
+  expect(fonts.body).toContain("IBM Plex Sans");
+  expect(fonts.count).toContain("IBM Plex Mono");
+  for (const control of [
+    page.getByRole("link", { name: "PasstDas home" }),
+    page.getByRole("link", { name: "How it works" }),
+    page.getByRole("link", { name: "GitHub" }).first(),
+    page.getByRole("button", { name: "Browse files" }),
+    page.getByLabel("Job description"),
+    page.getByRole("button", { name: "Check compatibility" }),
+  ]) {
+    await page.keyboard.press("Tab");
+    await expect(control).toBeFocused();
+  }
 });
